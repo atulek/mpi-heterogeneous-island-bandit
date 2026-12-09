@@ -26,18 +26,18 @@ from scipy.stats import friedmanchisquare, mannwhitneyu, rankdata, wilcoxon
 
 
 MODEL_DISPLAY_NAMES = {
-    ("ABC, DE, TLBO, ARO", 10, "alg", "bandit"): "A_bandit (Proposed)",
-    ("ABC, DE, TLBO, ARO", 10, "alg", "random"): "A_random (Control)",
-    ("ABC, DE, TLBO, ARO", 10, "none", ""):      "Fixed Hybrid (Mig 10%)",
-    ("ABC, DE, TLBO, ARO", 0,  "none", ""):      "Fixed Hybrid (No Mig)",
-    ("ABC",  10, "none", ""):                    "ABC (Mig 10%)",
-    ("DE",   10, "none", ""):                    "DE (Mig 10%)",
-    ("TLBO", 10, "none", ""):                    "TLBO (Mig 10%)",
-    ("ARO",  10, "none", ""):                    "ARO (Mig 10%)",
-    ("ABC",  0,  "none", ""):                    "ABC (No Mig)",
-    ("DE",   0,  "none", ""):                    "DE (No Mig)",
-    ("TLBO", 0,  "none", ""):                    "TLBO (No Mig)",
-    ("ARO",  0,  "none", ""):                    "ARO (No Mig)",
+    ("ABC, DE, TLBO, ARO", 10, "alg", "bandit"): "AHIM",
+    ("ABC, DE, TLBO, ARO", 10, "alg", "random"): "AHIM-R",
+    ("ABC, DE, TLBO, ARO", 10, "none", ""):      "HIM",
+    ("ABC, DE, TLBO, ARO", 0,  "none", ""):      "HIM-NM",
+    ("ABC",  10, "none", ""):                    "ABC-M",
+    ("DE",   10, "none", ""):                    "DE-M",
+    ("TLBO", 10, "none", ""):                    "TLBO-M",
+    ("ARO",  10, "none", ""):                    "ARO-M",
+    ("ABC",  0,  "none", ""):                    "ABC-NM",
+    ("DE",   0,  "none", ""):                    "DE-NM",
+    ("TLBO", 0,  "none", ""):                    "TLBO-NM",
+    ("ARO",  0,  "none", ""):                    "ARO-NM",
 }
 
 
@@ -198,7 +198,7 @@ def analyze_directory(results_dir, alpha=0.05):
     order = np.argsort(avg_ranks)
     ordered_keys = [keys[j] for j in order]
 
-    # 2. Pairwise comparisons against A_bandit (MWU W/T/L + 29-func paired Wilcoxon)
+    # 2. Pairwise comparisons against AHIM (MWU W/T/L + 29-func paired Wilcoxon)
     bandit_key = ("ABC, DE, TLBO, ARO", 10, "alg", "bandit")
     fixed_key = ("ABC, DE, TLBO, ARO", 10, "none", "")
     random_key = ("ABC, DE, TLBO, ARO", 10, "alg", "random")
@@ -262,7 +262,7 @@ def analyze_directory(results_dir, alpha=0.05):
     if bandit_key in all_keys:
         lines += [
             "",
-            f"## 2. Pairwise Comparisons: `A_bandit` vs. All Baselines (MWU $\\alpha = {alpha}$ & Paired Wilcoxon)",
+            f"## 2. Pairwise Comparisons: `AHIM` vs. All Baselines (MWU $\\alpha = {alpha}$ & Paired Wilcoxon)",
             "",
             "| Baseline Model | MWU (`+ / = / -`) | Paired Wilcoxon $p$-value |",
             "| :--- | :---: | :---: |",
@@ -277,7 +277,7 @@ def analyze_directory(results_dir, alpha=0.05):
         w, t, l, p_wil = pairwise_summary(random_key, fixed_key)
         lines += [
             "",
-            "## 3. Control Verification: `A_random` vs. `Fixed Hybrid (Mig 10%)`",
+            "## 3. Control Verification: `AHIM-R` vs. `HIM`",
             "",
             f"- **MWU (`+ / = / -`):** `{w} / {t} / {l}`",
             f"- **Paired Wilcoxon $p$-value:** `{p_wil:.2e}`",

@@ -1,7 +1,6 @@
 """
-Online multi-armed bandit module for adaptive algorithm allocation across
-heterogeneous MPI islands (A_bandit) and its matched random-reward control
-(A_random).
+Online rank-reward multi-armed bandit allocator for the Adaptive Heterogeneous
+Island Model (AHIM) and its matched random-reward control (AHIM-R).
 
 All allocation decisions are computed centrally on MPI rank 0 at epoch
 boundaries and broadcast to all islands. The allocator owns an independent
@@ -137,7 +136,7 @@ class AlgorithmAllocator:
         arm_idx = [self.arms.index(a) for a in current]
 
         if self.learner_kind == "random":
-            # Matched random-reward control (A_random): one U[0, 1) reward per
+            # Matched random-reward control (AHIM-R): one U[0, 1) reward per
             # algorithm per epoch so the arm-level reward distribution has the
             # same spread rather than collapsing to 0.5 via averaging.
             alg_rewards = self.rng.rand(len(self.arms))

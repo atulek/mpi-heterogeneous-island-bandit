@@ -4,13 +4,13 @@ with online multi-armed bandit adaptive algorithm allocation.
 
 Examples
 --------
-Fixed Heterogeneous Hybrid (32 islands, CEC 2017 f1, D=50, 51 runs):
+Fixed Heterogeneous Island Model — HIM (32 islands, CEC 2017 f1, D=50, 51 runs):
     mpirun -np 32 python main.py --prob f1 --algs ABC,DE,TLBO,ARO --rate 10 --interval 50 --nvar 50 --repeat 51
 
-Proposed Online Bandit Allocator (A_bandit):
+Adaptive Heterogeneous Island Model — AHIM (proposed):
     mpirun -np 32 python main.py --prob f1 --algs ABC,DE,TLBO,ARO --rate 10 --interval 50 --nvar 50 --repeat 51 --adapt-alg --learner bandit
 
-Matched Random-Reward Control (A_random):
+AHIM with Random rewards — AHIM-R (matched control):
     mpirun -np 32 python main.py --prob f1 --algs ABC,DE,TLBO,ARO --rate 10 --interval 50 --nvar 50 --repeat 51 --adapt-alg --learner random
 """
 import os
@@ -38,7 +38,7 @@ def parse_cli_overrides():
     parser.add_argument("--interval", type=int, default=None, help="Fixed migration interval in iterations")
     parser.add_argument("--placement", type=str, default=None, help="Initial island assignment: random, ordered, clustered")
     parser.add_argument("--adapt-alg", action="store_true", help="Enable epoch-end online algorithm allocation")
-    parser.add_argument("--learner", type=str, default=None, help="Allocator mode: bandit (A_bandit) or random (A_random)")
+    parser.add_argument("--learner", type=str, default=None, help="Allocator mode: bandit (AHIM) or random (AHIM-R)")
     parser.add_argument("--epoch", type=int, default=None, help="Decision epoch length in iterations")
     parser.add_argument("--nvar", type=int, default=None, help="Problem dimensionality (D)")
     parser.add_argument("--npop", type=int, default=None, help="Population size per island")

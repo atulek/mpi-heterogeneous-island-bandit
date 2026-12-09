@@ -20,7 +20,7 @@ SEED = 42
 
 # --- 2. Island Migration and Pool Parameters ---
 MIG_RATE = 10             # Migration rate (%) -> 10% of N_POP = 10 migrants per migration event (0 disables migration)
-MIG_INTERVAL = 50         # Fixed migration interval in iterations (50 migrations over 2500 iterations)
+MIG_INTERVAL = 50         # Fixed migration interval in iterations (49 migrations over 2500 iterations: it=50..2450)
 
 # Metaheuristic algorithm pool (4 complementary stateless/resettable algorithms).
 # On 32 islands, each algorithm initially receives 8 islands.
@@ -35,10 +35,10 @@ PLACEMENT = "random"
 # Default output directory for experiment results
 OUTPUT_DIR = "results"
 
-# --- 3. Online Multi-Armed Bandit Allocation Parameters (A_bandit / A_random) ---
-# When ADAPT_ALG is False, island assignments remain fixed throughout the run (Fixed Hybrid).
+# --- 3. Online Rank-Reward Bandit Allocator Parameters (AHIM / AHIM-R) ---
+# When ADAPT_ALG is False, island assignments remain fixed throughout the run (HIM).
 ADAPT_ALG = False         # Enable epoch-end online algorithm allocation across islands
-LEARNER = "bandit"        # "bandit" (proposed A_bandit) or "random" (matched random-reward control A_random)
+LEARNER = "bandit"        # "bandit" (proposed AHIM) or "random" (matched random-reward control AHIM-R)
 
 EPOCH = 100               # Decision epoch length in iterations (24 decision points over 2500 iterations)
 MIN_ISLANDS_PER_ALG = 2   # Minimum number of islands reserved per algorithm (n_min = 2)
