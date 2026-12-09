@@ -3,7 +3,7 @@ Reproducible publication-quality figure generator for AHIM manuscript.
 
 Generates all 4 figures in vector PDF, SVG, and 300-dpi PNG formats:
   - fig1_architecture : 32-island MPI ring & epoch-end rank-reward bandit loop
-  - fig2_convergence  : 2x4 mean convergence curves (f3, f5, f14, f28; D=50 & D=100)
+  - fig2_convergence  : 2x4 mean convergence curves (f3, f5, f14, f24; D=50 & D=100)
   - fig3_allocation   : 2x4 stacked-area island allocation dynamics across epochs
   - fig4_final_shares : Two-panel heatmap (D=50 & D=100) of late-stage algorithm shares
 
@@ -250,7 +250,7 @@ def make_fig1(outdir):
         color="#004488", linewidth=1.8, linestyle="-", zorder=5,
     )
     ax.add_patch(top_conn)
-    ax.text(5.73, 4.44, "MPI_Gather\n(24 epochs)", ha="center", va="center", fontsize=7.7, fontweight="bold", color="#004488")
+    ax.text(5.72, 4.54, "MPI_Gather\n(every epoch,\n24 decisions)", ha="center", va="center", fontsize=6.9, fontweight="bold", color="#004488")
 
     bot_conn = FancyArrowPatch(
         (6.24, 0.62), (5.22, 0.62),
@@ -285,7 +285,7 @@ def make_fig2(results_dir, outdir):
         ("f3",  r"$f_3$ (Unimodal)"),
         ("f5",  r"$f_5$ (Multimodal)"),
         ("f14", r"$f_{14}$ (Hybrid)"),
-        ("f28", r"$f_{28}$ (Composition)"),
+        ("f24", r"$f_{24}$ (Composition)"),
     ]
     dims = [("D50", r"$D = 50$"), ("D100", r"$D = 100$")]
     models = [("AHIM", "04_AHIM"), ("HIM", "03_HIM"), ("AHIM-R", "05_AHIM-R")]
@@ -317,23 +317,6 @@ def make_fig2(results_dir, outdir):
                 ax.set_xlabel("Iteration")
             if c_idx == 0:
                 ax.set_ylabel(f"{d_lbl}\nMean Best Error (log)")
-
-            # Zoomed inset for D=100 f28 late convergence (makes AHIM < HIM < AHIM-R clearly visible)
-            if d_key == "D100" and f_code == "f28":
-                ins = ax.inset_axes([0.38, 0.42, 0.58, 0.50])
-                for m_name, sub in models:
-                    pat = os.path.join(results_dir, d_key, sub, f"{f_code}_*_rate-10_*.txt")
-                    y_ins = load_curve(glob.glob(pat)[0])
-                    st = dict(MODEL_STYLES[m_name])
-                    st["markevery"] = 300
-                    st["markersize"] = 3.2
-                    st["linewidth"] = 1.4
-                    ins.plot(iters[1499:], y_ins[1499:], **st)
-                ins.set_xlim(1500, 2500)
-                ins.set_xticks([1500, 2000, 2500])
-                ins.tick_params(labelsize=6.8)
-                ins.grid(True, linestyle="--", linewidth=0.35, alpha=0.45)
-                ins.set_title("Iter. 1500–2500", fontsize=7.0, pad=2)
 
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(

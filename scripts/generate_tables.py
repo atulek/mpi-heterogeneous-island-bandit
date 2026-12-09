@@ -118,7 +118,10 @@ def build_table(dim_dir, dim_label, table_num):
         "*Değerler 51 bağımsız tekrarın medyanı ve çeyrekler arası açıklığıdır (IQR, 3 anlamlı basamak). "
         "İşaretler `AHIM`'e göre çift yönlü Mann–Whitney U testini ($\\alpha = 0.05$) gösterir: "
         "`+` = `AHIM` anlamlı daha iyi, `=` = fark yok, `−` = ilgili model anlamlı daha iyi. "
-        "En iyi homojen sütunu, sekiz homojen modelden medyanı en düşük olanını (parantezde model adı) verir (oracle kıyası).*"
+        "En iyi homojen sütunu, sekiz homojen modelden medyanı en düşük olanını (parantezde model adı) verir (oracle kıyası). "
+        "Kalın değer, `AHIM`, `HIM` ve `AHIM-R` arasında en düşük medyanı gösterir; oracle sütunu bu karşılaştırmaya dahil değildir. "
+        "Bazı fonksiyonlarda medyanlar gösterilen basamakta eşit görünse de dağılımlar anlamlı biçimde farklı olabilir "
+        "(ör. IQR'si $10^{-7}$ düzeyinde olan $f_{28}$, `D = 50`).*"
     )
     return "\n".join(lines) + "\n"
 
