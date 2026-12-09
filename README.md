@@ -46,7 +46,9 @@ In parallel island-model metaheuristics, fixed homogeneous or static heterogeneo
 ├── TestFunc.py            # CEC 2017 f1–f30 wrapper (E(x) = f_i(x) - 100*i)
 ├── analyze.py             # Reproduces Friedman, MWU, and paired Wilcoxon tables
 ├── scripts/
-│   └── run_truba.slurm    # SLURM batch script for 32-rank HPC reproduction
+│   ├── run_truba.slurm         # SLURM batch script for 32-rank HPC reproduction
+│   ├── generate_figures.py     # Reproduces Figures 1–4 (PDF, SVG, 300-dpi PNG)
+│   └── generate_tables.py      # Reproduces per-function Median (IQR) tables (Tables 4–5)
 ├── cec2017/               # C++-verified CEC 2017 Python benchmark suite
 ├── results/
 │   ├── D50/               # Untouched TRUBA raw outputs for all 12 models (D=50, 51 runs)
@@ -120,6 +122,13 @@ To recompute the exact 12-model Friedman mean ranks, per-function Mann–Whitney
 ```bash
 python analyze.py results/D50
 python analyze.py results/D100
+```
+
+To regenerate all four manuscript figures (`PDF`, `SVG`, `300 dpi PNG`) and the per-function Median (IQR) tables directly from the raw data:
+
+```bash
+python scripts/generate_figures.py --results results --outdir figures
+python scripts/generate_tables.py --results results --outdir results
 ```
 
 ### Summary of Headline Results
