@@ -3,7 +3,7 @@ Reproducible publication-quality figure generator for AHIM manuscript.
 
 Generates all 4 figures in vector PDF, SVG, and 300-dpi PNG formats:
   - fig1_architecture : 32-island MPI ring & epoch-end rank-reward bandit loop
-  - fig2_convergence  : 2x4 mean convergence curves (f3, f5, f14, f24; D=50 & D=100)
+  - fig2_convergence  : 2x4 mean convergence curves (f3, f5, f14, f21; D=50 & D=100)
   - fig3_allocation   : 2x4 stacked-area island allocation dynamics across epochs
   - fig4_final_shares : Two-panel heatmap (D=50 & D=100) of late-stage algorithm shares
 
@@ -285,7 +285,7 @@ def make_fig2(results_dir, outdir):
         ("f3",  r"$f_3$ (Unimodal)"),
         ("f5",  r"$f_5$ (Multimodal)"),
         ("f14", r"$f_{14}$ (Hybrid)"),
-        ("f24", r"$f_{24}$ (Composition)"),
+        ("f21", r"$f_{21}$ (Composition)"),
     ]
     dims = [("D50", r"$D = 50$"), ("D100", r"$D = 100$")]
     models = [("AHIM", "04_AHIM"), ("HIM", "03_HIM"), ("AHIM-R", "05_AHIM-R")]
