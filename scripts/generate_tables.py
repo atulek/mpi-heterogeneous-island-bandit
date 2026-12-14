@@ -99,14 +99,18 @@ def build_table(dim_dir, dim_label, table_num):
         f"| **`{wtl_rnd[0]} / {wtl_rnd[1]} / {wtl_rnd[2]}`** |"
     )
     lines.append("")
-    lines.append(
+    note = (
         "*Değerler 51 bağımsız tekrarın medyanı ve çeyrekler arası açıklığıdır (IQR, 3 anlamlı basamak). "
         "İşaretler `AHIM`'e göre çift yönlü Mann–Whitney U testini (anlamlılık düzeyi 0.05) gösterir: "
         "`+` = `AHIM` anlamlı daha iyi, `=` = fark yok, `−` = ilgili model anlamlı daha iyi. "
-        "Kalın değer, `AHIM`, `HIM` ve `AHIM-R` arasında en düşük medyanı gösterir. "
-        "Bazı fonksiyonlarda medyanlar gösterilen basamakta eşit görünse de dağılımlar anlamlı biçimde farklı olabilir "
-        "(ör. IQR'si $10^{-7}$ düzeyinde olan $f_{28}$, `D = 50`).*"
+        "Kalın değer, `AHIM`, `HIM` ve `AHIM-R` arasında en düşük medyanı gösterir."
     )
+    if table_num == 4:
+        note += (
+            " Bazı fonksiyonlarda medyanlar gösterilen basamakta eşit görünse de dağılımlar anlamlı biçimde farklı olabilir "
+            "(ör. IQR'si $10^{-7}$ düzeyinde olan $f_{28}$, `D = 50`)."
+        )
+    lines.append(note + "*")
     return "\n".join(lines) + "\n"
 
 

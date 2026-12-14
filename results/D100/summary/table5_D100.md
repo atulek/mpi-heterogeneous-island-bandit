@@ -33,4 +33,4 @@
 | $f_{30}$ | **3.03e+03 (2.71e+02)** | 3.30e+03 (6.15e+02) `+` | 3.16e+03 (6.08e+02) `=` |
 | **W / T / L** | — | **`15 / 14 / 0`** | **`12 / 17 / 0`** |
 
-*Değerler 51 bağımsız tekrarın medyanı ve çeyrekler arası açıklığıdır (IQR, 3 anlamlı basamak). İşaretler `AHIM`'e göre çift yönlü Mann–Whitney U testini (anlamlılık düzeyi 0.05) gösterir: `+` = `AHIM` anlamlı daha iyi, `=` = fark yok, `−` = ilgili model anlamlı daha iyi. Kalın değer, `AHIM`, `HIM` ve `AHIM-R` arasında en düşük medyanı gösterir. Bazı fonksiyonlarda medyanlar gösterilen basamakta eşit görünse de dağılımlar anlamlı biçimde farklı olabilir (ör. IQR'si $10^{-7}$ düzeyinde olan $f_{28}$, `D = 50`).*
+*Değerler 51 bağımsız tekrarın medyanı ve çeyrekler arası açıklığıdır (IQR, 3 anlamlı basamak). İşaretler `AHIM`'e göre çift yönlü Mann–Whitney U testini (anlamlılık düzeyi 0.05) gösterir: `+` = `AHIM` anlamlı daha iyi, `=` = fark yok, `−` = ilgili model anlamlı daha iyi. Kalın değer, `AHIM`, `HIM` ve `AHIM-R` arasında en düşük medyanı gösterir.*
