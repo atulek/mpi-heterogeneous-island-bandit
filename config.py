@@ -11,7 +11,7 @@ Any parameter can be overridden via CLI flags in main.py.
 # --- 1. General Experiment Parameters ---
 PROBLEM_NAME = "f1"       # CEC 2017 benchmark function ("f1".."f30"; f2 is excluded by CEC 2017 standard)
 REPEAT = 51               # Number of independent runs
-MAX_IT = 2500             # Maximum iterations per run (250,100 FE/island; 8,003,200 total FE on 32 islands)
+MAX_IT = 2500             # Maximum iterations per run (250,000 FE/island excl. initial population; 8,000,000 total FE on 32 islands)
 N_POP = 100               # Population size per island
 N_VAR = 50                # Problem dimensionality (50 or 100 in paper experiments)
 # Base reproducibility seed: each MPI rank is seeded with SEED + rank once before the run loop.
